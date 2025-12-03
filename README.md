@@ -1,77 +1,53 @@
-🖼️ Image Caption Generator
-Transforming Images Into Meaningful Language using Deep Learning
+# 🖼️ Image Caption Generator  
+**Transforming images into meaningful language using Deep Learning**
 
-This project bridges Computer Vision and Natural Language Processing to automatically describe images in natural human language.
+This project automatically generates captions for images using a **Hybrid CNN–LSTM** architecture trained on a Flickr30k-style dataset. It combines **Computer Vision** and **Natural Language Processing** to understand an image and describe it like a human.
 
-It is based on a Hybrid CNN–LSTM architecture trained using Flickr30k-style datasets, leveraging visual features from a pre-trained CNN and sequential language modeling via LSTMs.
+Achieved approximately **95–98% caption accuracy** during validation.
 
-📌 Result: Generates highly accurate contextual captions with ~95–98% accuracy 
+---
 
-Anshu Kashyap Resume new
+## ⭐ Key Features
+- **CNN Encoder** using ResNet50 / InceptionV3 pretrained on ImageNet  
+- **LSTM Decoder** to generate captions word-by-word  
+- **Greedy Search** for caption prediction  
+- **Tokenizer + Vocabulary Builder** for language processing  
+- **Simple UI** to test captions on local images
+- 
+## ⚙️ Installation
 
-✨ Why This Project?
-
-Image captioning is a core task in vision-language intelligence, enabling real-world applications:
-
-Accessibility tools for visually-impaired users
-
-Smart photo organization
-
-E-commerce product tagging
-
-Robotics vision
-
-Social media content generation
-
-This project demonstrates my strengths in:
-✔ Deep Learning
-✔ Applied Computer Vision
-✔ Problem-solving & product thinking
-✔ Training + Deployment workflows
-✔ Clear AI communication
-
-🧠 System Architecture
-Component	Role
-CNN Encoder (InceptionV3/ResNet50)	Extracts semantic visual features from images
-LSTM Decoder	Generates captions word-by-word
-Tokenizer + Sequence Model	Converts text to learnable embeddings
-Greedy Search Strategy	Selects best next word at inference
-
-📌 The model first “sees’’ the image, then “tells a story’’ about what it sees.
-
-📂 Project Structure
-Image-Caption-Generator/
-│
-├── src/                    # core training & inference modules
-├── ui/                     # desktop UI - preview & caption images
-├── data/                   # dataset (add manually)
-├── features/               # extracted CNN representations
-├── models/                 # saved weights & tokenizer
-│
-├── README.md               # documentation (this file!)
-├── requirements.txt
-└── .gitignore
-
-⚙️ How to Run This Project
-🔹 Step 1 — Install dependencies
+```bash
 pip install -r requirements.txt
+📥 Dataset Setup
+Place your dataset like this:
 
-🔹 Step 2 — Place data
+bash
+Copy code
+data/images/                 # include .jpg or .png files here  
+data/captions/captions.txt   # Flickr-style caption file
+Caption text format example:
 
-Add dataset files here:
-
-data/images/      → all .jpg images  
-data/captions/    → captions.txt (Flickr-style formatted text)
-
-🔹 Step 3 — Train pipeline
+bash
+Copy code
+12345.jpg#0    a person standing with a dog on the street
+🚀 Training Pipeline
+bash
+Copy code
+# Step 1: Prepare cleaned captions + tokenizer
 python -m src.prepare_captions
+
+# Step 2: Extract CNN visual features
 python -m src.extract_features
+
+# Step 3: Create sequences for training
 python -m src.create_sequences
+
+# Step 4: Train the model
 python -m src.train_model
-
-🔹 Step 4 — Generate caption for any image
+🤖 Generate Captions for New Images
+bash
+Copy code
 python -m src.generate_caption path/to/image.jpg
+Example output:
 
-🎯 Example Output
-Input Image	Generated Caption
-🏖️ People at a beach	“a group of people standing on a beach at sunset”
+a group of people standing on a beach at sunset
