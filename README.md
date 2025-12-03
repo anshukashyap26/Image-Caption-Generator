@@ -1,64 +1,77 @@
-# Image Caption Generator
+🖼️ Image Caption Generator
+Transforming Images Into Meaningful Language using Deep Learning
 
-A deep learning-based system that generates descriptive captions for images by combining computer vision + natural language processing.
+This project bridges Computer Vision and Natural Language Processing to automatically describe images in natural human language.
 
-Takes image as input and generates caption accordingly using a hybrid CNN-LSTM model. Achieved 95–98% accuracy during validation. 
+It is based on a Hybrid CNN–LSTM architecture trained using Flickr30k-style datasets, leveraging visual features from a pre-trained CNN and sequential language modeling via LSTMs.
 
-Anshu Kashyap Resume new
-
-🚀 Tech Stack
-
-Deep Learning: CNN + LSTM, InceptionV3 pretrained model
-
-Dataset: Flickr_30k
-
-Languages & Tools: Python, Google Colab, Git, VS Code 
+📌 Result: Generates highly accurate contextual captions with ~95–98% accuracy 
 
 Anshu Kashyap Resume new
 
-Libraries: TensorFlow/Keras, NumPy, Pandas, Matplotlib
+✨ Why This Project?
 
-🧠 How It Works
-Component	Description
-Encoder	InceptionV3 extracts 1000+ high-level visual features from images 
+Image captioning is a core task in vision-language intelligence, enabling real-world applications:
 
-Anshu Kashyap Resume new
+Accessibility tools for visually-impaired users
 
+Smart photo organization
 
-Decoder	LSTM generates captions word-by-word
-Training Objective	Predict next word given image features + previous words
-Accuracy	95–98% caption generation accuracy 
+E-commerce product tagging
 
-Anshu Kashyap Resume new
+Robotics vision
 
-This hybrid encoder-decoder architecture allows the model to understand visual elements and describe them in human-like sentences.
+Social media content generation
 
-⚙️ Setup & Training Instructions
+This project demonstrates my strengths in:
+✔ Deep Learning
+✔ Applied Computer Vision
+✔ Problem-solving & product thinking
+✔ Training + Deployment workflows
+✔ Clear AI communication
 
-1️⃣ Install dependencies
+🧠 System Architecture
+Component	Role
+CNN Encoder (InceptionV3/ResNet50)	Extracts semantic visual features from images
+LSTM Decoder	Generates captions word-by-word
+Tokenizer + Sequence Model	Converts text to learnable embeddings
+Greedy Search Strategy	Selects best next word at inference
 
+📌 The model first “sees’’ the image, then “tells a story’’ about what it sees.
+
+📂 Project Structure
+Image-Caption-Generator/
+│
+├── src/                    # core training & inference modules
+├── ui/                     # desktop UI - preview & caption images
+├── data/                   # dataset (add manually)
+├── features/               # extracted CNN representations
+├── models/                 # saved weights & tokenizer
+│
+├── README.md               # documentation (this file!)
+├── requirements.txt
+└── .gitignore
+
+⚙️ How to Run This Project
+🔹 Step 1 — Install dependencies
 pip install -r requirements.txt
 
+🔹 Step 2 — Place data
 
-2️⃣ Prepare dataset
-Download Flickr30k → place images in:
+Add dataset files here:
 
-data/images/
-data/captions/captions.txt
+data/images/      → all .jpg images  
+data/captions/    → captions.txt (Flickr-style formatted text)
 
-
-3️⃣ Run preprocessing → feature extraction → sequence creation
-
+🔹 Step 3 — Train pipeline
 python -m src.prepare_captions
 python -m src.extract_features
 python -m src.create_sequences
-
-
-4️⃣ Train model
-
 python -m src.train_model
 
-
-5️⃣ Generate captions for new images
-
+🔹 Step 4 — Generate caption for any image
 python -m src.generate_caption path/to/image.jpg
+
+🎯 Example Output
+Input Image	Generated Caption
+🏖️ People at a beach	“a group of people standing on a beach at sunset”
