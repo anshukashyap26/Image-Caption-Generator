@@ -13,7 +13,7 @@ Achieved approximately **95–98% caption accuracy** during validation.
 - **Greedy Search** for caption prediction  
 - **Tokenizer + Vocabulary Builder** for language processing  
 - **Simple UI** to test captions on local images
-- 
+
 ## ⚙️ Installation
 
 ```bash
